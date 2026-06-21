@@ -1,22 +1,13 @@
 import requests
 import json
 
-# ================================
-# YOUR SETTINGS
-# ================================
 from config import API_KEY
 PROMETHEUS_URL = "http://127.0.0.1:9090"
 
-# ================================
-# THRESHOLDS
-# ================================
 CPU_THRESHOLD = 80
 MEMORY_THRESHOLD = 80
 DISK_THRESHOLD = 85
 
-# ================================
-# GET METRICS FROM PROMETHEUS
-# ================================
 def get_metric(query):
     try:
         response = requests.get(
@@ -29,9 +20,6 @@ def get_metric(query):
     except:
         return []
 
-# ================================
-# ASK CLAUDE AI
-# ================================
 def ask_claude(metric_name, value, node):
     prompt = f"""
     You are a Linux system expert.
@@ -69,9 +57,6 @@ def ask_claude(metric_name, value, node):
     result = response.json()
     return result["content"][0]["text"]
 
-# ================================
-# CHECK ALL NODES
-# ================================
 def check_alerts():
     print("\n" + "="*50)
     print("🔍 AI FLEET MONITORING SYSTEM")
