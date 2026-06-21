@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {
+      "name": "Server VM",
+      "ip": "10.0.2.4",
+      "role": "Monitoring Server",
+      "services": ["Prometheus", "Grafana", "Python Web App"]
+    },
+    {
+      "name": "Node 1 VM",
+      "ip": "10.0.2.3",
+      "role": "Managed Node",
+      "services": ["Node Exporter"]
+    },
+    {
+      "name": "Node 2 VM",
+      "ip": "10.0.2.5",
+      "role": "Managed Node",
+      "services": ["Node Exporter"]
+    }
+  ]
+}
